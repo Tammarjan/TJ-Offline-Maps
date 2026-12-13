@@ -10,3 +10,6 @@ Grant precise location. The map can be browsed without any signal. A fix is requ
 
 ## Build
 JDK 17, Gradle 8.9, Android SDK 35. Run gradle assembleDebug. Pure Java position filter tests run before APK build.
+
+
+[Open APK builds](https://github.com/Tammarjan/TJ-Offline-Maps/actions/workflows/android.yml)
