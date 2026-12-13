@@ -17,8 +17,9 @@ jobs:
       - name: Test position filter
         run: |
           mkdir -p /tmp/tj-test
-          javac -d /tmp/tj-test src/main/java/com/tj/offlinemaps/PositionFilter.java tests/FilterTest.java
+          javac -d /tmp/tj-test src/main/java/com/tj/offlinemaps/PositionFilter.java src/main/java/com/tj/offlinemaps/TripDistance.java tests/FilterTest.java tests/TripDistanceTest.java
           java -cp /tmp/tj-test FilterTest
+          java -cp /tmp/tj-test TripDistanceTest
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -26,6 +27,6 @@ jobs:
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: TJ-Offline-Maps-v1
+          name: TJ-Offline-Maps-v1.1
           path: build/outputs/apk/debug/*.apk
           if-no-files-found: error
