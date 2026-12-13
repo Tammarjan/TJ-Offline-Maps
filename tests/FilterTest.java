@@ -1,0 +1,2 @@
+import com.tj.offlinemaps.PositionFilter;
+public class FilterTest {public static void main(String[] a){PositionFilter p=new PositionFilter();p.update(26,68,5,1000,false);p.update(26.0001,68,20,2000,true);if(p.lat!=26)throw new AssertionError("stationary jitter");if(p.update(27,68,8,3000,false))throw new AssertionError("outlier");if(p.uncertainty(20000)<=p.uncertainty(4000))throw new AssertionError("stale");p.update(26.0001,68,5,4000,false);if(p.lat<=26)throw new AssertionError("motion");System.out.println("PASS stationary, jump rejection, stale uncertainty, movement");}}
