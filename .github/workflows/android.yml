@@ -1,0 +1,31 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test position filter
+        run: |
+          mkdir -p /tmp/tj-test
+          javac -d /tmp/tj-test src/main/java/com/tj/offlinemaps/PositionFilter.java tests/FilterTest.java
+          java -cp /tmp/tj-test FilterTest
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TJ-Offline-Maps-v1
+          path: build/outputs/apk/debug/*.apk
+          if-no-files-found: error
